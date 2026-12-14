@@ -4,21 +4,33 @@
      skills: string[]
    }
 
-   const Student: Student = {
+   const student: Student = {
      name: "krunal rohit",
      role: "FullStack Student",
      skills: ["HTML", "CSS", "JavaScript"],
-   }
+   };
    
-   function App() {
-     return (
-       <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-100">
-         <h1 className="text-4xl font-bold">React Drill - Week 1</h1>
-        
-        
-       </div>
-     )
-   }
+  
+   
+function App() {
+  return (
+    <div>
+      <h1>Student Information</h1>
 
-   export default App
-   
+      <h2>{student.name}</h2>
+
+      <p>Role: {student.role}</p>
+
+      <h3>My Skills:</h3>
+
+      <ul>
+        {student.skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
+
