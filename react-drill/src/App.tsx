@@ -2,6 +2,7 @@
      return (
        <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-100">
          <h1 className="text-4xl font-bold">React Drill - Week 1</h1>
+         {/* <h2 >ISTAR</h2> */}
        </div>
      )
    }
