@@ -1,62 +1,35 @@
-
-type Profile = {
-  initials: string;
-  name: string;
-  role: string;
-  skills: string[];
-};
-
-const profile: Profile = {
-  initials: "KR",
+import type { Student } from "./types";
+import Card from "./componets/card";
+import Badge from "./componets/Badge";
+const student: Student = {
   name: "Krunal Rohit",
-  role: "MCA Student | Frontend Developer",
-  skills: ["HTML", "CSS", "JavaScript", "React"],
+  role: "Frontend Student",
+  skills: ["HTML", "CSS", "JavaScript"],
 };
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-slate-900 p-8 text-slate-100">
 
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-8 text-center">
+      <Card>
+        <div>
+          <h2 className="text-2xl font-bold">
+            {student.name}
+          </h2>
 
-        {/* Profile Initials */}
-        <div className="w-24 h-24 rounded-full bg-blue-600 text-white flex items-center justify-center mx-auto text-3xl font-bold">
-          {profile.initials.toUpperCase()}
+          <p className="text-slate-400">
+            {student.role}
+          </p>
         </div>
 
-        {/* Student Name */}
-        <h1 className="text-2xl font-bold text-gray-800 mt-5">
-          {profile.name.toUpperCase()}
-        </h1>
-
-        {/* Student Role */}
-        <p className="text-gray-500 mt-2">
-          {profile.role}
-        </p>
-
-        {/* Skills Heading */}
-        <h2 className="text-lg font-semibold text-gray-800 mt-6 mb-3">
-          My Skills
-        </h2>
-
-        {/* Skills List */}
-        <div className="flex flex-wrap justify-center gap-2">
-          {profile.skills.map((skill) => (
-            <span
-              key={skill}
-              className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium"
-            >
-              {skill}
-            </span>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {student.skills.map((skill) => (
+            <Badge key={skill} text={skill} />
           ))}
         </div>
 
-        {/* Computed Expression */}
-        <p className="text-xs text-gray-400 mt-5">
-          Skills: {profile.skills.join(" • ")}
-        </p>
+      </Card>
 
-      </div>
     </div>
   );
 }
