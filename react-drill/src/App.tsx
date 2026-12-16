@@ -1,39 +1,39 @@
 import type { Student } from "./types";
-import Card from "./componets/card";
-import Badge from "./componets/Badge";
-import Avatar from "./componets/Avatar";
-const student: Student = {
-  name: "Krunal Rohit",
-  role: "Frontend Student",
-  skills: ["HTML", "CSS", "JavaScript"],
-};
+import ProfileCard from "./componets/ProfileCard";
+
+
+   const students: Student[] = [
+     { id: "s1", name: "Krunal rohit", role: "Frontend Student", skills: ["HTML", "CSS", "JS"] },
+     { id: "s2", name: "Karm amin", role: "Frontend Student", skills: ["HTML", "Tailwind"] },
+     { id: "s3", name: "Anant parmar", role: "JS Learner", skills: ["JavaScript", "DOM"] },
+     { id: "s4", name: "Dev Patel", role: "Frontend Student", skills: ["CSS", "React basics"] },
+     { id: "s5", name: "Meera Nair", role: "Designer + Coder", skills: ["Figma", "HTML"] },
+     { id: "s6", name: "Ritu patel", role: "Backend Student", skills: ["MySQL", "APIs"] },
+     
+   ]
+   
+
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-900 p-8 text-slate-100">
+    <div className="min-h-screen bg-amber-700 p-8 text-slate-100">
 
-      <Card>
-        <Avatar />
-        <div>
-          <h2 className="text-2xl font-bold">
-            {student.name}
-          </h2>
+      <h1 className="text-3xl font-bold text-center">
+        Class of Students
+      </h1>
 
-          <p className="text-slate-400">
-            {student.role}
-          </p>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {student.skills.map((skill) => (
-            <Badge key={skill} text={skill} />
-          ))}
-        </div>
-
-      </Card>
+      <div className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+        {students.map((student) => (
+          <ProfileCard
+            key={student.id}
+            student={student}
+          />
+        ))}
+      </div>
 
     </div>
   );
 }
+
 
 export default App;

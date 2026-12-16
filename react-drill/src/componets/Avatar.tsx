@@ -1,7 +1,8 @@
-function Avatar() {
-    return (
+function Avatar( { text }: { text: string }) {
+        return (
         <h1>
-            Avatar
+            
+            
         </h1>
       );
 }
