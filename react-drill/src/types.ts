@@ -1,7 +1,7 @@
-   export type Student = {
-     id: string
-     name: string
-     role: string
-     skills: string[]
-   }
-   
+
+export interface Student {
+  id: string;
+  name: string;
+  rollNumber: string;
+  validTill: number;
+}
