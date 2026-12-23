@@ -8,6 +8,7 @@ import NameSwapper from "./Components/NameSwapper";
 import EventPlayground from "./Components/EventPlayground";
 import FaqCard from "./Components/FaqCard";
 import Card from "./Components/Card";
+import StudentDashboard from "./Components/StudentDashboard";
 
 // Student Data
 const students: Student[] = [
@@ -72,13 +73,17 @@ function App() {
           <p className="mt-2 text-blue-200">
             Welcome, Krunal Rohit
           </p>
-
           <nav className="mt-4 flex flex-wrap gap-4">
-            <a href="#events">Event Playground</a>
-            <a href="#state">State Management</a>
-            <a href="#idcards">ID Cards</a>
-            <a href="#profiles">Profiles</a>
-          </nav>
+  <a href="#events">Event Playground</a>
+
+  <a href="#dashboard">Student Dashboard</a>
+
+  <a href="#state">State Management</a>
+  <a href="#idcards">ID Cards</a>
+  <a href="#profiles">Profiles</a>
+</nav>
+
+          
 
         </header>
 
@@ -103,8 +108,21 @@ function App() {
           </div>
 
         </section>
+                {/* Student Dashboard Section */}
+
+<section id="dashboard" className="mb-10">
+
+  <h2 className="mb-4 text-2xl font-bold">
+    Student Dashboard
+  </h2>
+
+  <StudentDashboard />
+
+</section>
 
         {/* Section 2: State Management */}
+
+        
 
         <section id="state" className="mb-10">
 
@@ -133,6 +151,7 @@ function App() {
           </div>
 
         </section>
+
 
         {/* Section 3: College ID Card Gallery */}
 
