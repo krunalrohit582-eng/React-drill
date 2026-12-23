@@ -1,5 +1,5 @@
+import { useState } from "react";
 import type { Student } from "./types";
-
 import ProfileCard from "./Components/ProfileCard";
 import IdCard from "./Components/IdCard";
 import LikeButton from "./Components/LikeButton";
@@ -58,6 +58,7 @@ const students: Student[] = [
 ];
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   return (
     <div className="min-h-screen bg-slate-100 p-4 text-slate-800 md:p-8">
 
@@ -110,15 +111,35 @@ function App() {
         </section>
                 {/* Student Dashboard Section */}
 
-<section id="dashboard" className="mb-10">
+<Card>
+  {isLoggedIn ? (
+    <div>
+      <h2>Welcome back, student!</h2>
 
-  <h2 className="mb-4 text-2xl font-bold">
-    Student Dashboard
-  </h2>
+      <button
+        className="mt-4 rounded bg-red-500 px-4 py-2 text-white"
+        onClick={() => setIsLoggedIn(false)}
+      >
+        Log out
+      </button>
+    </div>
+  ) : (
+    <div>
+      <h2>Student Login</h2>
 
-  <StudentDashboard />
+      <button
+        className="mt-4 rounded bg-blue-500 px-4 py-2 text-white"
+        onClick={() => setIsLoggedIn(true)}
+      >
+        Log in
+      </button>
+    </div>
+  )}
+</Card>
 
-</section>
+  {/* <StudentDashboard /> */}
+
+
 
         {/* Section 2: State Management */}
 
