@@ -59,6 +59,25 @@ const students: Student[] = [
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [tasks, setTasks] = useState<string[]>([]);
+  const [task, setTask] = useState("");
+  const [level, setLevel] = useState(0);
+  function handleAddTask() {
+  if (task.trim() === "") return;
+
+  setTasks((previousTasks) => [
+    ...previousTasks,
+    task.trim(),
+  ]);
+
+  setTask("");
+}
+const barColor =
+  level >= 80
+    ? "bg-green-500"
+    : level >= 40
+    ? "bg-yellow-500"
+    : "bg-red-500";
   return (
     <div className="min-h-screen bg-slate-100 p-4 text-slate-800 md:p-8">
 
@@ -135,6 +154,75 @@ function App() {
       </button>
     </div>
   )}
+</Card>
+{/* Empty Task List */}
+
+<Card>
+
+  <h2 className="mb-4 text-xl font-bold">
+    My Tasks
+  </h2>
+
+  <input
+    type="text"
+    value={task}
+    onChange={(event) => setTask(event.target.value)}
+    placeholder="Enter Task"
+    className="rounded border p-2"
+  />
+
+  <button
+    onClick={handleAddTask}
+    className="ml-2 rounded bg-blue-500 px-4 py-2 text-white"
+  >
+    Add Task
+  </button>
+
+  {/* Boolean condition prevents rendering a stray 0 */}
+
+  {tasks.length === 0 && (
+    <p className="mt-4 text-gray-500">
+      No tasks yet - add one
+    </p>
+  )}
+
+  {tasks.length > 0 && (
+    <ul className="mt-4">
+
+      {tasks.map((item, index) => (
+        <li key={index} className="mb-2 rounded bg-gray-100 p-2">
+          {item}
+        </li>
+      ))}
+
+    </ul>
+  )}
+
+</Card>
+{/* Progress Bar */}
+
+<Card>
+
+  <h2 className="mb-4 text-xl font-bold">
+    Progress: {level}%
+  </h2>
+
+  <div className="h-4 w-full overflow-hidden rounded-full bg-gray-200">
+
+    <div
+      className={`h-4 rounded-full ${barColor}`}
+      style={{ width: `${level}%` }}
+    />
+
+  </div>
+
+  <button
+    onClick={() => setLevel((l) => Math.min(100, l + 10))}
+    className="mt-4 rounded bg-blue-500 px-4 py-2 text-white"
+  >
+    Add 10
+  </button>
+
 </Card>
 
   {/* <StudentDashboard /> */}
